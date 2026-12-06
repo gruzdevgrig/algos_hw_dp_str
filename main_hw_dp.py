@@ -6,9 +6,7 @@ import plotly.graph_objects as go
 from scipy.optimize import curve_fit
 import streamlit as st
 
-''' ==========================================
-поиск подстрок
- =========================================='''
+#поиск подстрок
 
 def naive_search(text: str, pattern: str) -> tuple[list[int], int]:
     """
@@ -119,9 +117,7 @@ def python_find_all(text: str, pattern: str) -> tuple[list[int], int]:
         occurrences.append(idx)
         start = idx + 1
     return occurrences, 0
-'''==========================================
-LCS
-=========================================='''
+#ноп
 
 def lcs_recursive(seq1: str, seq2: str) -> tuple[int, str, int]:
     """
@@ -207,9 +203,7 @@ def lcs_dp_compressed(seq1: str, seq2: str) -> tuple[int, str, int]:
     return prev[m], "", ops_count
 
 
-''' ==========================================
-Генерация данных
- =========================================='''
+#генерация данных
 
 def generate_string_data(n: int, m: int, case_type: str, seed: int = 42) -> tuple[str, str]:
     """
@@ -284,9 +278,7 @@ def generate_dp_data(length: int, mode: str, seed: int = 42) -> tuple[str, str]:
         return seq1, "".join(seq_list[:length])
 
     return seq1, seq1
-''' ==========================================
-стримлит
- =========================================='''
+#стримлит
 
 st.set_page_config(page_title="ИДЗ №2: Строки и 2D-ДП (LCS)", layout="wide")
 st.title("🧬 ИДЗ №2: Поиск паттернов (КМП) и сравнение последовательностей (LCS)")
@@ -297,9 +289,7 @@ tab1, tab2, tab3 = st.tabs([
     "🔬 Интерактивный визуализатор шагов"
 ])
 
-''' ------------------------------------------
-поиск подстроки
- ------------------------------------------'''
+#поиск подстроки
 with tab1:
     st.subheader("Эмпирический анализ алгоритмов поиска подстроки")
     col_cfg, col_main = st.columns([1, 3])
@@ -467,9 +457,7 @@ with tab1:
                                     xaxis_title="Длина паттерна, M (символов)",
                                     yaxis_title="Время работы, T (мс)")
                 st.plotly_chart(fig_m, use_container_width=True)
-'''------------------------------------------
-LCS
-------------------------------------------'''
+#ноп
 with tab2:
     st.subheader("Сравнение 3 реализаций LCS: Экспонента vs Таблица vs Сжатие памяти")
     col_dp_cfg, col_dp_main = st.columns([1, 3])
@@ -604,9 +592,7 @@ with tab2:
             )
             st.plotly_chart(fig_mem, use_container_width=True)
 
-''' ------------------------------------------
-визуал 
-------------------------------------------'''
+#визуал
 with tab3:
     st.subheader("Пошаговая визуализация КМП и таблицы 2D-ДП для LCS")
     vis_col1, vis_col2 = st.columns(2)
