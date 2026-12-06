@@ -482,6 +482,7 @@ with tab2:
         run_rec = st.checkbox("Включить наивную рекурсию (L <= 12)", value=True)
         dp_lengths = st.multiselect(
             "Сетка длин L для табличного и сжатого ДП:",
+            [50, 100, 250, 500, 1000, 2000, 3000], 
             default=[50, 100, 250, 500, 1000]
         )
         run_dp_btn = st.button("🚀 Запустить бенчмарк LCS")
